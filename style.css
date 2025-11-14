@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul {
+  list-style: none;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  /* 밝은 하늘색 계열의 은은한 배경 그라데이션 */
+  /* background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%); */
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* 전체 화면 높이 사용 */
+  padding: 20px;
+  transition: background-color 1.5s ease; /* 부드러운 색상 전환 효과 */
+  overflow: hidden;
+}
+
+.wrap {
+  background-color: #ffffff; /* 흰색 배경 */
+  padding: 30px;
+  border-radius: 20px; /* 둥근 모서리 */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* 은은한 그림자 */
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  position: relative; /* weatherIcons의 기준점 */
+  z-index: 10; /* 아이콘보다 위에 오도록 설정 */
+}
+
+/* 아이콘들을 담는 전체 컨테이너 (wrap 중앙에 크게 배치) */
+.weatherIcons {
+  position: absolute; /* .wrap을 기준으로 배치 */
+  top: 50%;
+  left: 50%;
+  /* 정확히 중앙 정렬 및 애니메이션 영역 크기 설정 */
+  transform: translate(-50%, -50%);
+  width: 900px; /* 회전 영역의 너비 (wrap보다 훨씬 크게) */
+  height: 900px; /* 회전 영역의 높이 (wrap보다 훨씬 크게) */
+  pointer-events: none;
+  /* 아이콘이 마우스 이벤트를 가로채지 않도록 */
+  z-index: 5; /* wrap (10)보다 낮지만 body (0)보다는 높게 */
+}
+
+/* 각 개별 아이콘 요소 (div) */
+.weatherIcons > div {
+  position: absolute;
+  width: 100px; /* 아이콘 하나의 크기 */
+  height: 100px;
+  border-radius: 50%;
+
+  /* 아이콘 div를 .weatherIcons의 중앙에 배치 */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 자신을 중앙으로 정렬 */
+
+  /* 애니메이션 적용: 각 아이콘이 개별적으로 궤도를 돕니다. */
+  animation-name: orbitItem;
+  animation-duration: 25s; /* 느리게 회전 */
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* 2-1. 아이콘 이미지 크기 조정 */
+.weatherIcons img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 3. 각 아이콘의 초기 위치 설정 및 애니메이션 딜레이 */
+/* 궤도 반지름: 450px (weatherIcons의 절반, 중앙에서 가장자리까지) */
+/* 6개의 아이콘을 60도 간격으로 배치 (25s / 6 = 4.166s) */
+
+.weatherIcons > div:nth-child(1) {
+  /* 0도 위치 (오른쪽) */
+  animation-delay: 0s;
+}
+
+.weatherIcons > div:nth-child(2) {
+  /* 60도 위치 */
+  animation-delay: -4.166s;
+}
+
+.weatherIcons > div:nth-child(3) {
+  /* 120도 위치 */
+  animation-delay: -8.333s;
+}
+
+.weatherIcons > div:nth-child(4) {
+  /* 180도 위치 (왼쪽) */
+  animation-delay: -12.5s;
+}
+
+.weatherIcons > div:nth-child(5) {
+  /* 240도 위치 */
+  animation-delay: -16.666s;
+}
+
+.weatherIcons > div:nth-child(6) {
+  /* 300도 위치 */
+  animation-delay: -20.833s;
+}
+
+/* 4. 키프레임 정의 */
+
+/* 각 아이콘이 개별적으로 원형 궤도를 돌도록 합니다. */
+@keyframes orbitItem {
+  /* 아이콘들이 .weatherIcons의 중앙에서 시작하여 바깥으로 400px (반경) 이동 */
+  /* 시계 방향으로 회전: 0deg -> 360deg */
+  0% {
+    /* rotate(궤도회전) translateX(반경) rotate(이미지 역회전) */
+    transform: translate(-50%, -50%) rotate(0deg) translateX(400px) rotate(0deg);
+  }
+  100% {
+    /* rotate(360deg)로 궤도를 돌고, 이미지 자체는 -360deg로 돌아서 똑바로 유지 */
+    transform: translate(-50%, -50%) rotate(360deg) translateX(400px)
+      rotate(-360deg);
+  }
+}
+
+/* 제목 스타일 */
+h2 {
+  color: #00796b;
+  margin-bottom: 10px;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+/* 위치 표시 스타일 */
+#location {
+  font-size: 1.5em;
+  color: rgba(0, 188, 212, 1);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* 입력 필드 및 버튼 스타일 */
+input {
+  padding: 10px 15px;
+  width: 70%;
+  border: 2px solid #b2ebf2;
+  border-radius: 10px;
+  font-size: 1em;
+  margin-right: 10px;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #00bcd4;
+}
+
+#searchBtn {
+  padding: 10px 20px;
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+#searchBtn:hover {
+  background-color: #00acc1;
+}
+
+#searchBtn:active {
+  transform: scale(0.98);
+}
+
+/* 예보 리스트 (ul) 스타일 */
+.wrap ul {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0 10px 0; /* margin-bottom을 줄여 차트 공간 확보 */
+  padding: 0;
+}
+
+/* 각 예보 항목 (li) 스타일 */
+.wrap .temperature li {
+  flex-shrink: 0;
+  width: 13%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 5px;
+  margin: 0 5px;
+  border-radius: 15px;
+  background-color: #b2ebf2;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition: 0.3s;
+}
+.wrap .temperature li:hover {
+  transform: scale(0.9);
+  background-color: #00bcd4;
+}
+
+/* 아이콘 스타일 */
+.wrap .temperature li img {
+  width: 50px;
+  height: 50px;
+}
+
+/* 시간 (p) 스타일 */
+.wrap .temperature li p {
+  font-size: 0.9em;
+  color: #666;
+  margin: 5px 0;
+}
+
+/* 온도 (temp) 스타일 */
+.wrap .temperature li .temp {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #ff8a65;
+}
+
+/* 차트 스타일 */
+#weatherChart {
+  max-height: 250px;
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 600px) {
+  .wrap {
+    padding: 20px;
+  }
+
+  .wrap .temperature {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .wrap .temperature li {
+    width: 70px;
+    margin: 0 3px;
+    padding: 8px 3px;
+  }
+
+  input {
+    width: 65%;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  #location {
+    font-size: 1.2em;
+  }
+}

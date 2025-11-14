@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>날씨 예보</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h2>날씨 예보</h2>
+      <p id="location">Bucheon-si</p>
+
+      <input placeholder="도시이름입력" />
+      <button id="searchBtn">검색</button>
+
+      <ul class="temperature">
+        <li>
+          <img src="https://via.placeholder.com/50/f9f" alt="날씨 아이콘" />
+          <p>00:00</p>
+          <div class="temp">15°C</div>
+        </li>
+        <li>
+          <img src="https://via.placeholder.com/50/f9f" alt="날씨 아이콘" />
+          <p>03:00</p>
+          <div class="temp">14°C</div>
+        </li>
+        <li>
+          <img src="https://via.placeholder.com/50/f9f" alt="날씨 아이콘" />
+          <p>06:00</p>
+          <div class="temp">12°C</div>
+        </li>
+        <li>
+          <img src="https://via.placeholder.com/50/f9f" alt="날씨 아이콘" />
+          <p>09:00</p>
+          <div class="temp">10°C</div>
+        </li>
+        <li>
+          <img src="https://via.placeholder.com/50/f9f" alt="날씨 아이콘" />
+          <p>12:00</p>
+          <div class="temp">9°C</div>
+        </li>
+        <li>
+          <img src="https://via.placeholder.com/50/f9f" alt="날씨 아이콘" />
+          <p>15:00</p>
+          <div class="temp">9°C</div>
+        </li>
+        <li>
+          <img src="https://via.placeholder.com/50/f9f" alt="날씨 아이콘" />
+          <p>18:00</p>
+          <div class="temp">10°C</div>
+        </li>
+      </ul>
+
+      <canvas id="weatherChart"></canvas>
+
+      <div class="weatherIcons">
+        <div><img src="Asset1.png" alt="날씨 아이콘 1" /></div>
+        <div><img src="Asset2.png" alt="날씨 아이콘 2" /></div>
+        <div><img src="Asset3.png" alt="날씨 아이콘 3" /></div>
+        <div><img src="Asset4.png" alt="날씨 아이콘 4" /></div>
+        <div><img src="Asset5.png" alt="날씨 아이콘 5" /></div>
+        <div><img src="Asset6.png" alt="날씨 아이콘 6" /></div>
+      </div>
+    </div>
+
+    <script src="weather.js"></script>
+  </body>
+</html>
